@@ -9,7 +9,7 @@
 <body class="bg-stone-50 text-stone-900 font-sans leading-relaxed">
   <header class="bg-emerald-950 text-white py-10 px-4 text-center">
     <h1 class="text-3xl font-bold mb-2">مُعبِّر الرؤى الأصولي</h1>
-    <p class="text-emerald-200 text-sm max-w-xl mx-auto">منصة لتوجيه الذكاء الاصطناعي نحو تعبير الرؤى وفق قواعد الشهاب العابر والمعاصرين المحققين ومراعاة رموز العصر.</p>
+    <p class="text-emerald-200 text-sm max-w-xl mx-auto">منصة لتوجيه الذكاء الاصطناعي نحو تعبير الرؤى بالفأل والبشرى وفق قواعد أهل العلم ومراعاة رموز العصر الحديث.</p>
     <div class="flex justify-center gap-6 mt-6">
       <div class="bg-emerald-900/60 px-4 py-2 rounded-xl"><span id="totalBooksCount" class="text-2xl font-bold block">0</span><span class="text-xs text-emerald-200">مرجعًا علميًا</span></div>
       <div class="bg-emerald-900/60 px-4 py-2 rounded-xl"><span id="totalCatsCount" class="text-2xl font-bold block">0</span><span class="text-xs text-emerald-200">تصنيفًا</span></div>
@@ -17,34 +17,80 @@
   </header>
 
   <main class="max-w-4xl mx-auto p-4 space-y-8 my-6">
-    <section class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 space-y-4">
-      <h2 class="text-xl font-bold text-emerald-950">1. القرائن ونص الرؤيا</h2>
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 space-y-5">
+      <h2 class="text-xl font-bold text-emerald-950">1. القرائن وأحوال الرائي</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
         <div>
-          <label class="block font-bold mb-1">الجنس والحالة الاجتماعية:</label>
-          <select id="status" class="w-full border border-stone-300 rounded-lg p-2.5">
-            <option value="رجل أعزب">رجل أعزب</option>
-            <option value="رجل متزوج">رجل متزوج</option>
-            <option value="امرأة عزباء">امرأة عزباء</option>
-            <option value="امرأة متزوجة">امرأة متزوجة</option>
-            <option value="امرأة حامل">امرأة حامل</option>
-            <option value="مطلق / أرمل">مطلق / أرمل</option>
+          <label class="block font-bold mb-1">الجنس:</label>
+          <select id="gender" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white">
+            <option value="رجل">رجل</option>
+            <option value="امرأة">امرأة</option>
+            <option value="طفل">طفل</option>
+            <option value="طفلة">طفلة</option>
           </select>
         </div>
         <div>
-          <label class="block font-bold mb-1">الحال والهمّ الغالب:</label>
-          <select id="context" class="w-full border border-stone-300 rounded-lg p-2.5">
-            <option value="موظف أو صاحب عمل">موظف أو صاحب عمل</option>
-            <option value="طالب علم أو دارس">طالب علم أو دارس</option>
-            <option value="باحث عن عمل أو يمر بضائقة">باحث عن عمل أو يمر بضائقة</option>
-            <option value="مريض أو يمر بوعكة صحية">مريض أو يمر بوعكة صحية</option>
-            <option value="أمر عام">أمر عام</option>
+          <label class="block font-bold mb-1">العمر:</label>
+          <select id="age" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white"></select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">الحالة الاجتماعية:</label>
+          <select id="marital" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white">
+            <option value="أعزب / عزباء">أعزب / عزباء</option>
+            <option value="مخطوب / مخطوبة">مخطوب / مخطوبة</option>
+            <option value="متزوج / متزوجة">متزوج / متزوجة</option>
+            <option value="حامل">حامل</option>
+            <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+            <option value="أرمل / أرملة">أرمل / أرملة</option>
+            <option value="غير بالغ (طفل / طفلة)">غير بالغ (طفل / طفلة)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">الوظيفة والعمل:</label>
+          <select id="job" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white">
+            <option value="موظف حكومي / قطاع خاص">موظف حكومي / قطاع خاص</option>
+            <option value="تاجر / صاحب عمل حر">تاجر / صاحب عمل حر</option>
+            <option value="عاطل / باحث عن عمل">عاطل / باحث عن عمل</option>
+            <option value="متقاعد / متقاعدة">متقاعد / متقاعدة</option>
+            <option value="ربة منزل">ربة منزل</option>
+            <option value="طالب / طالبة">طالب / طالبة</option>
+            <option value="طالب علم شرعي / باحث">طالب علم شرعي / باحث</option>
+            <option value="معلم / أكاديمي">معلم / أكاديمي</option>
+            <option value="طبيب / ممارس صحي">طبيب / ممارس صحي</option>
+            <option value="مهندس / تقني">مهندس / تقني</option>
+            <option value="عسكري / رجل أمن">عسكري / رجل أمن</option>
+            <option value="حرفي / مهني">حرفي / مهني</option>
+            <option value="أخرى">أخرى</option>
           </select>
         </div>
       </div>
+
+      <div class="text-sm">
+        <label class="block font-bold mb-2">الحالة الصحية (يمكن اختيار أكثر من خيار):</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-stone-50 p-3 rounded-xl border border-stone-200">
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="health" value="سليم ومعافى" class="accent-emerald-700 w-4 h-4"> سليم ومعافى</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="health" value="مرض عضوي" class="accent-emerald-700 w-4 h-4"> مرض عضوي</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="health" value="مرض روحي" class="accent-emerald-700 w-4 h-4"> مرض روحي</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="health" value="مرض نفسي" class="accent-emerald-700 w-4 h-4"> مرض نفسي</label>
+        </div>
+      </div>
+
+      <div class="text-sm">
+        <label class="block font-bold mb-1">الشعور الغالب في الرؤيا:</label>
+        <select id="feeling" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white">
+          <option value="طمأنينة وسكينة">طمأنينة وسكينة</option>
+          <option value="فرح واستبشار">فرح واستبشار</option>
+          <option value="خوف أو قلق (دون صراخ)">خوف أو قلق (دون صراخ)</option>
+          <option value="فزع وكابوس">فزع وكابوس</option>
+          <option value="حيرة وغموض">حيرة وغموض</option>
+          <option value="حزن وبكاء">حزن وبكاء</option>
+          <option value="شعور عادي">شعور عادي</option>
+        </select>
+      </div>
+
       <div>
-        <label class="block font-bold text-sm mb-1">اكتب رؤياك هنا:</label>
-        <textarea id="dreamText" rows="4" class="w-full border border-stone-300 rounded-xl p-3 text-sm" placeholder="اكتب تفاصيل الرؤيا والشعور المصاحب لها..."></textarea>
+        <label class="block font-bold text-sm mb-1">نص الرؤيا (اختياري - يمكنك كتابتها هنا أو داخل المحادثة):</label>
+        <textarea id="dreamText" rows="4" class="w-full border border-stone-300 rounded-xl p-3 text-sm" placeholder="اكتب تفاصيل الرؤيا هنا..."></textarea>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 pt-2">
         <button onclick="startInterpretation('chatgpt')" class="flex-1 bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl">ابدأ التعبير في ChatGPT ↗</button>
@@ -54,17 +100,34 @@
 
     <section class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 space-y-4">
       <h2 class="text-xl font-bold text-emerald-950">2. المكتبة المنهجية المعتمدة</h2>
-      <input type="text" id="searchInput" onkeyup="renderBooks()" placeholder="ابحث باسم الكتاب أو المؤلف (مثل: البختان، حلس، الزوبعي، المطيري)..." class="w-full border border-stone-300 rounded-xl p-3 text-sm" />
+      <input type="text" id="searchInput" onkeyup="renderBooks()" placeholder="ابحث باسم الكتاب أو المؤلف (مثل: البختان، حلس، الزوبعي، المطيري، البدر المنير)..." class="w-full border border-stone-300 rounded-xl p-3 text-sm" />
       <div id="categoryButtons" class="flex flex-wrap gap-2 text-xs font-bold"></div>
       <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
     </section>
+
+    <footer class="bg-stone-100 p-5 rounded-2xl border border-stone-200 text-xs text-stone-700 space-y-1.5">
+      <p class="font-bold text-stone-900">ضوابط وآداب شرعية:</p>
+      <p>• تعبير الرؤى ظنٌّ واجتهاد، ولا يُستنبط منه حكم شرعي ولا يُبنى عليه قرار مصيري.</p>
+      <p>• إن رأيت ما تحب فاحمد الله وحدّث به من تحب، وإن رأيت ما تكره فاستعذ بالله من شرها ولا تُحدّث بها أحداً.</p>
+      <p>• رؤياك لا تُرسل ولا تُحفظ في موقعنا إطلاقاً، بل تُعالج في حسابك الشخصي فقط.</p>
+    </footer>
   </main>
 
   <script src="books.js"></script>
   <script>
     let selectedCat = 'الكل';
 
+    function populateAges() {
+      const ageSelect = document.getElementById('age');
+      let options = '';
+      for (let i = 5; i <= 100; i++) {
+        options += `<option value="${i} سنة" ${i === 30 ? 'selected' : ''}>${i} سنة</option>`;
+      }
+      ageSelect.innerHTML = options;
+    }
+
     function init() {
+      populateAges();
       if (typeof LIBRARY_SOURCES === 'undefined' || !Array.isArray(LIBRARY_SOURCES)) return;
       document.getElementById('totalBooksCount').innerText = LIBRARY_SOURCES.length;
       const cats = ['الكل', ...new Set(LIBRARY_SOURCES.map(b => b.category))];
@@ -79,7 +142,11 @@
 
     function setCat(c) {
       selectedCat = c;
-      init();
+      renderBooks();
+      const cats = ['الكل', ...new Set(LIBRARY_SOURCES.map(b => b.category))];
+      document.getElementById('categoryButtons').innerHTML = cats.map(cat => 
+        `<button onclick="setCat('${cat}')" class="px-3 py-1.5 rounded-lg border ${selectedCat === cat ? 'bg-emerald-900 text-white' : 'bg-stone-100 text-stone-700'}">${cat}</button>`
+      ).join('');
     }
 
     function renderBooks() {
@@ -101,16 +168,32 @@
     }
 
     function startInterpretation(target) {
-      const status = document.getElementById('status').value;
-      const context = document.getElementById('context').value;
+      const gender = document.getElementById('gender').value;
+      const age = document.getElementById('age').value;
+      const marital = document.getElementById('marital').value;
+      const job = document.getElementById('job').value;
+      const feeling = document.getElementById('feeling').value;
+      const healthChecks = Array.from(document.querySelectorAll('input[name="health"]:checked')).map(el => el.value);
+      const health = healthChecks.length > 0 ? healthChecks.join('، ') : 'لم يُحدد';
       const dream = document.getElementById('dreamText').value.trim() || '(سأكتب نص الرؤيا في الرسالة التالية)';
-      const prompt = `عبّر هذه الرؤيا وفق أصول وقواعد أهل العلم المحققين (الإمام الشهاب العابر في البدر المنير، والمرقبة العليا، وقواعد الشيخ بدر البختان، وأبو البراء حلس، وعبد الله الزوبعي، ومشاري المطيري).
-الضوابط الإلزامية:
-1. تجنب التفسيرات الحرفية الجامدة، واعتمد القياس والاشتقاق والقرائن.
-2. نزّل الرموز على واقع العصر الحديث (كالمركبات والتقنية والوظائف) بما يناسب حال الرائي.
-3. اذكر القاعدة أو المرجع الذي استندت إليه في الاستنباط.
-بيانات الرائي: ${status}، والحال الغالب: ${context}.
-نص الرؤيا: ${dream}`;
+
+      const prompt = `عبّر هذه الرؤيا وفق أصول وقواعد علم التعبير المعتمدة عند أهل العلم (الشهاب العابر، ابن قتيبة، ابن راشد، وبدر البختان، وأبو البراء حلس، وعبد الله الزوبعي، ومشاري المطيري).
+الضوابط الإلزامية للتعبير:
+1. التفاؤل والبشرى: إذا احتمل الرمز وجهين (خير وشر)، فقدّم وجه الخير والبشرى عملاً بهدي النبي ﷺ في حب الفأل الحسن.
+2. القواعد والأصول: اعتمد القياس والاشتقاق اللغوي ودلالة القرآن والسنة، وتجنب التفسيرات الحرفية الجامدة.
+3. الواقع المعاصر: نزّل الرموز على واقع العصر الحديث (كالسيارات والجوالات والوظائف) بما يوافق حال الرائي.
+4. بيان التأصيل: اذكر القاعدة أو الوجه الذي استندت إليه في استنباط الرمز باختصار ووضوح.
+
+قرائن وأحوال الرائي:
+- الجنس: ${gender}
+- العمر: ${age}
+- الحالة الاجتماعية: ${marital}
+- الوظيفة والعمل: ${job}
+- الحالة الصحية: ${health}
+- الشعور الغالب في الرؤيا: ${feeling}
+
+نص الرؤيا:
+${dream}`;
 
       const url = target === 'claude' 
         ? `https://claude.ai{encodeURIComponent(prompt)}`
