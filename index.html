@@ -167,7 +167,7 @@
       `).join('');
     }
       
-          function startInterpretation(target) {
+              function startInterpretation(target) {
       const gender = document.getElementById('gender').value;
       const age = document.getElementById('age').value;
       const marital = document.getElementById('marital').value;
@@ -178,7 +178,7 @@
       const dream = document.getElementById('dreamText').value.trim() || '(سأكتب نص الرؤيا في الرسالة التالية)';
 
       const lines = [
-        "تنبيه صارم: ممنوع منعاً باتاً أي تفسير نفسي غربي أو أخذ الرموز على ظاهرها الحرفي السطحي. التزم حصراً بأصول التعبير عند أهل السنة (الشهاب العابر، ابن قتيبة، ابن راشد، ومنهج بدر البختان، د. محمد الرومي، أبو البراء حلس، عبد الله الزوبعي، مشاري المطيري).",
+        "تنبيه صارم: ممنوع أي تفسير نفسي غربي أو أخذ الرموز على ظاهرها الحرفي. التزم حصراً بأصول التعبير عند أهل السنة (الشهاب العابر، ابن قتيبة، ابن راشد، ومنهج بدر البختان، د. محمد الرومي، أبو البراء حلس، عبد الله الزوبعي، مشاري المطيري).",
         "طبّق هذه القواعد بالترتيب:",
         "1. الفرز: ميّز الرؤيا الصادقة عن حديث النفس وأضغاث الأحلام.",
         "2. الفأل والبشرى: قدّم وجه الخير والبشرى عند احتمال الوجهين، وراعِ القدر المعلق والمبرم.",
@@ -194,10 +194,10 @@
 
       if (target === 'claude') {
         const fullText = encodeURIComponent(rawText);
-        window.location.href = 'https://claude.ai' + fullText;
+        window.location.href = 'https://' + 'claude.ai' + '/new?q=' + fullText;
       } else {
         alert('تم نسخ الرؤيا وقواعد التعبير تلقائياً! الصقها الآن في محادثة Gemini.');
-        window.location.href = 'https://google.com';
+        window.location.href = 'https://' + 'gemini.' + 'google.com' + '/app';
       }
     window.onload = init;
   </script>
