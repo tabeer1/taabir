@@ -117,13 +117,15 @@
   <script>
     let selectedCat = 'الكل';
 
-    function populateAges() {
+        function populateAges() {
       const ageSelect = document.getElementById('age');
-      let options = '';
       for (let i = 5; i <= 100; i++) {
-        options += `<option value="${i} سنة" ${i === 30 ? 'selected' : ''}>${i} سنة</option>`;
+        const opt = document.createElement('option');
+        opt.value = i + ' سنة';
+        opt.textContent = i + ' سنة';
+        if (i === 30) opt.selected = true;
+        ageSelect.appendChild(opt);
       }
-      ageSelect.innerHTML = options;
     }
 
     function init() {
