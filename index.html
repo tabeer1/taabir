@@ -205,8 +205,9 @@
         navigator.clipboard.writeText(rawText).catch(function(){});
       }
 
-      if (target === "claude") {
-        window.location.href = "https://claude.ai" + encodeURIComponent(rawText);
+            if (target === "claude") {
+        var claudeUrl = ["https://", "claude.ai", "/new?q="].join("") + encodeURIComponent(rawText);
+        window.location.href = claudeUrl;
       } else {
         alert("تم نسخ الرؤيا وقواعد التعبير تلقائياً! الصقها الآن في محادثة Gemini.");
         window.location.href = ["https://", "gemini.", "google.com", "/app"].join("");
