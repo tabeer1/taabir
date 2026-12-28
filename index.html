@@ -209,7 +209,7 @@
         window.location.href = "https://claude.ai" + encodeURIComponent(rawText);
       } else {
         alert("تم نسخ الرؤيا وقواعد التعبير تلقائياً! الصقها الآن في محادثة Gemini.");
-        window.location.href = "https://google.com";
+        window.location.href = ["https://", "gemini.", "google.com", "/app"].join("");
       }
     }
 
