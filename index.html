@@ -112,17 +112,16 @@
       <p>• رؤياك لا تُرسل ولا تُحفظ في موقعنا إطلاقاً، بل تُعالج في حسابك الشخصي فقط.</p>
     </footer>
   </main>
-
   <script src="books.js"></script>
   <script>
-    let selectedCat = 'الكل';
+    var selectedCat = "الكل";
 
     function populateAges() {
-      const ageSelect = document.getElementById('age');
-      for (let i = 5; i <= 100; i++) {
-        const opt = document.createElement('option');
-        opt.value = i + ' سنة';
-        opt.textContent = i + ' سنة';
+      var ageSelect = document.getElementById("age");
+      for (var i = 5; i <= 100; i++) {
+        var opt = document.createElement("option");
+        opt.value = i + " سنة";
+        opt.textContent = i + " سنة";
         if (i === 30) opt.selected = true;
         ageSelect.appendChild(opt);
       }
@@ -130,22 +129,25 @@
 
     function init() {
       populateAges();
-      if (typeof LIBRARY_SOURCES === 'undefined' || !Array.isArray(LIBRARY_SOURCES)) return;
-      document.getElementById('totalBooksCount').innerText = LIBRARY_SOURCES.length;
-      const cats = ['الكل', ...new Set(LIBRARY_SOURCES.map(b => b.category))];
-      document.getElementById('totalCatsCount').innerText = cats.length - 1;
+      if (typeof LIBRARY_SOURCES === "undefined" || !Array.isArray(LIBRARY_SOURCES)) return;
+      document.getElementById("totalBooksCount").innerText = LIBRARY_SOURCES.length;
+      var cats = ["الكل"];
+      LIBRARY_SOURCES.forEach(function(b) {
+        if (cats.indexOf(b.category) === -1) cats.push(b.category);
+      });
+      document.getElementById("totalCatsCount").innerText = cats.length - 1;
       renderCatButtons(cats);
       renderBooks();
     }
 
     function renderCatButtons(cats) {
-      const btnBox = document.getElementById('categoryButtons');
-      btnBox.innerHTML = '';
-      cats.forEach(c => {
-        const btn = document.createElement('button');
+      var btnBox = document.getElementById("categoryButtons");
+      btnBox.innerHTML = "";
+      cats.forEach(function(c) {
+        var btn = document.createElement("button");
         btn.innerText = c;
-        btn.className = 'px-3 py-1.5 rounded-lg border ' + (selectedCat === c ? 'bg-emerald-900 text-white' : 'bg-stone-100 text-stone-700');
-        btn.onclick = () => {
+        btn.className = "px-3 py-1.5 rounded-lg border " + (selectedCat === c ? "bg-emerald-900 text-white" : "bg-stone-100 text-stone-700");
+        btn.onclick = function() {
           selectedCat = c;
           renderCatButtons(cats);
           renderBooks();
@@ -155,58 +157,63 @@
     }
 
     function renderBooks() {
-      if (typeof LIBRARY_SOURCES === 'undefined') return;
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = LIBRARY_SOURCES.filter(b => {
-        const matchCat = selectedCat === 'الكل' || b.category === selectedCat;
-        const matchQ = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      const grid = document.getElementById('booksGrid');
-      grid.innerHTML = '';
-      filtered.forEach(b => {
-        const card = document.createElement('div');
-        card.className = 'p-4 rounded-xl border ' + (b.isCore ? 'border-emerald-300 bg-emerald-50/40' : 'border-stone-200');
-        card.innerHTML = '<span class="text-xs font-bold text-emerald-800">' + b.category + '</span>' +
-                         '<h3 class="font-bold text-base mt-1">' + b.title + '</h3>' +
-                         '<p class="text-xs text-stone-600 mt-0.5">' + b.author + '</p>' +
-                         '<p class="text-xs text-stone-700 mt-2">' + b.desc + '</p>';
-        grid.appendChild(card);
+      if (typeof LIBRARY_SOURCES === "undefined") return;
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var grid = document.getElementById("booksGrid");
+      grid.innerHTML = "";
+      LIBRARY_SOURCES.forEach(function(b) {
+        var matchCat = (selectedCat === "الكل" || b.category === selectedCat);
+        var matchQ = (b.title.toLowerCase().indexOf(q) !== -1 || b.author.toLowerCase().indexOf(q) !== -1 || b.desc.toLowerCase().indexOf(q) !== -1);
+        if (matchCat && matchQ) {
+          var card = document.createElement("div");
+          card.className = "p-4 rounded-xl border " + (b.isCore ? "border-emerald-300 bg-emerald-50/40" : "border-stone-200");
+          card.innerHTML = '<span class="text-xs font-bold text-emerald-800">' + b.category + '</span>' +
+                           '<h3 class="font-bold text-base mt-1">' + b.title + '</h3>' +
+                           '<p class="text-xs text-stone-600 mt-0.5">' + b.author + '</p>' +
+                           '<p class="text-xs text-stone-700 mt-2">' + b.desc + '</p>';
+          grid.appendChild(card);
+        }
       });
     }
 
     function startInterpretation(target) {
-      const gender = document.getElementById('gender').value;
-      const age = document.getElementById('age').value;
-const marital = document.getElementById('marital').value;
-const job = document.getElementById('job').value;
-const feeling = document.getElementById('feeling').value;
-const hList = Array.from(document.querySelectorAll('input[name="health"]:checked')).map(e => e.value);
-const health = hList.length ? hList.join('، ') : 'لم يُحدد';
-const dream = document.getElementById('dreamText').value.trim() || '(سأكتب نص الرؤيا في الرسالة التالية)';
-const lines = [
-‎"تنبيه صارم: ممنوع أي تفسير نفسي غربي أو أخذ الرموز على ظاهرها الحرفي. التزم حصراً بأصول التعبير عند أهل السنة (الشهاب العابر، ابن قتيبة، ابن راشد، ومنهج بدر البختان، د. محمد الرومي، أبو البراء حلس، عبد الله الزوبعي، مشاري المطيري).",
-‎"طبّق هذه القواعد بالترتيب:",
-‎"1. الفرز: ميّز الرؤيا الصادقة عن حديث النفس وأضغاث الأحلام.",
-‎"2. الفأل والبشرى: قدّم وجه الخير والبشرى عند احتمال الوجهين، وراعِ القدر المعلق والمبرم.",
-‎"3. حال الرائي: نزّل الرموز على (الجنس: " + gender + "، العمر: " + age + "، الحالة: " + marital + "، العمل: " + job + "، الصحة: " + health + "، الشعور: " + feeling + ").",
-‎"4. الاستنباط: استدل بالقرآن والسنة، الاشتقاق، التصحيف، القلب، الأمثال، التشبيه، والمعكوس الخفي، وإشباع اللذة في الحواس، وتداخل الرموز.",
-‎"5. المعاصرة والتعليل: نزّل الرموز المعاصرة بقياس صحيح، واذكر القاعدة التي استندت إليها في كل رمز.",
-‎"نص الرؤيا:",
-dream
-];
-const rawText = lines.join(String.fromCharCode(10));
-if (navigator.clipboard) navigator.clipboard.writeText(rawText).catch(() => {});
-if (target === 'claude') {
-const fullText = encodeURIComponent(rawText);
-window.location.href = 'https://' + 'claude.ai' + '/new?q=' + fullText;
-} else {
-alert('تم نسخ الرؤيا وقواعد التعبير تلقائياً! الصقها الآن في محادثة Gemini.');
-window.location.href = 'https://' + 'gemini.' + 'google.com' + '/app';
-}
-}
+      var gender = document.getElementById("gender").value;
+      var age = document.getElementById("age").value;
+      var marital = document.getElementById("marital").value;
+      var job = document.getElementById("job").value;
+      var feeling = document.getElementById("feeling").value;
+      var checks = document.querySelectorAll('input[name="health"]:checked');
+      var hArr = [];
+      for (var i = 0; i < checks.length; i++) { hArr.push(checks[i].value); }
+      var health = hArr.length > 0 ? hArr.join("، ") : "لم يُحدد";
+      var dream = document.getElementById("dreamText").value.trim() || "(سأكتب نص الرؤيا في الرسالة التالية)";
 
-window.onload = init;
+      var lines = [
+        "تنبيه صارم: ممنوع أي تفسير نفسي غربي أو أخذ الرموز على ظاهرها الحرفي. التزم حصراً بأصول التعبير عند أهل السنة (الشهاب العابر، ابن قتيبة، ابن راشد، ومنهج بدر البختان، د. محمد الرومي، أبو البراء حلس، عبد الله الزوبعي، مشاري المطيري).",
+        "طبّق هذه القواعد بالترتيب:",
+        "1. الفرز: ميّز الرؤيا الصادقة عن حديث النفس وأضغاث الأحلام.",
+        "2. الفأل والبشرى: قدّم وجه الخير والبشرى عند احتمال الوجهين، وراعِ القدر المعلق والمبرم.",
+        "3. حال الرائي: نزّل الرموز على (الجنس: " + gender + "، العمر: " + age + "، الحالة: " + marital + "، العمل: " + job + "، الصحة: " + health + "، الشعور: " + feeling + ").",
+        "4. الاستنباط: استدل بالقرآن والسنة، الاشتقاق، التصحيف، القلب، الأمثال، التشبيه، والمعكوس الخفي، وإشباع اللذة في الحواس، وتداخل الرموز.",
+        "5. المعاصرة والتعليل: نزّل الرموز المعاصرة بقياس صحيح، واذكر القاعدة التي استندت إليها في كل رمز.",
+        "نص الرؤيا:",
+        dream
+      ];
+
+      var rawText = lines.join(String.fromCharCode(10));
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(rawText).catch(function(){});
+      }
+
+      if (target === "claude") {
+        window.location.href = "https://claude.ai" + encodeURIComponent(rawText);
+      } else {
+        alert("تم نسخ الرؤيا وقواعد التعبير تلقائياً! الصقها الآن في محادثة Gemini.");
+        window.location.href = "https://google.com";
+      }
+    }
+
+    window.onload = init;
   </script>
 </body>
 </html>
