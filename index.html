@@ -1,169 +1,124 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مُعبِّر – تعبير الرؤى وفق أصول الشهاب العابر والمعاصرين</title>
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        body { font-family: 'Tajawal', sans-serif; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُعبِّر – تعبير الرؤى وفق الأصول</title>
+  <script src="https://tailwindcss.com"></script>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased">
+<body class="bg-stone-50 text-stone-900 font-sans leading-relaxed">
+  <header class="bg-emerald-950 text-white py-10 px-4 text-center">
+    <h1 class="text-3xl font-bold mb-2">مُعبِّر الرؤى الأصولي</h1>
+    <p class="text-emerald-200 text-sm max-w-xl mx-auto">منصة لتوجيه الذكاء الاصطناعي نحو تعبير الرؤى وفق قواعد الشهاب العابر والمعاصرين المحققين ومراعاة رموز العصر.</p>
+    <div class="flex justify-center gap-6 mt-6">
+      <div class="bg-emerald-900/60 px-4 py-2 rounded-xl"><span id="totalBooksCount" class="text-2xl font-bold block">0</span><span class="text-xs text-emerald-200">مرجعًا علميًا</span></div>
+      <div class="bg-emerald-900/60 px-4 py-2 rounded-xl"><span id="totalCatsCount" class="text-2xl font-bold block">0</span><span class="text-xs text-emerald-200">تصنيفًا</span></div>
+    </div>
+  </header>
 
-    <!-- الترويسة -->
-    <header class="bg-emerald-950 text-white py-12 px-4 shadow-md border-b-4 border-amber-500">
-        <div class="max-w-4xl mx-auto text-center">
-            <span class="inline-block bg-emerald-800 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
-                المنهج الحاكم: الشهاب العابر • بدر البختان • د. محمد الرومي • أبو البراء حِلِّس
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-4">مُعبِّر الرؤى الأصولي</h1>
-            <p class="text-emerald-100 text-lg max-w-2xl mx-auto leading-relaxed">
-                أداة تُوجّه الذكاء الاصطناعي لتعبير رؤياك وفق قواعد أهل العلم المحققة، مدعومة بمكتبة تضم عشرات المصادر الموثوقة، وتعمل بخصوصية تامة في حسابك.
-            </p>
-
-            <!-- شريط الإحصائيات (مشابه لموقع سديد) -->
-            <div class="mt-8 grid grid-cols-3 gap-4 max-w-lg mx-auto bg-emerald-900/60 p-4 rounded-2xl border border-emerald-800">
-                <div>
-                    <div class="text-2xl font-extrabold text-amber-400">4</div>
-                    <div class="text-xs text-emerald-200">أعمدة المنهج الحاكم</div>
-                </div>
-                <div>
-                    <div id="totalBooksCount" class="text-2xl font-extrabold text-amber-400">0</div>
-                    <div class="text-xs text-emerald-200">مصدرًا موثوقًا</div>
-                </div>
-                <div>
-                    <div id="totalCategoriesCount" class="text-2xl font-extrabold text-amber-400">0</div>
-                    <div class="text-xs text-emerald-200">تصنيفًا علميًا</div>
-                </div>
-            </div>
+  <main class="max-w-4xl mx-auto p-4 space-y-8 my-6">
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 space-y-4">
+      <h2 class="text-xl font-bold text-emerald-950">1. القرائن ونص الرؤيا</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="block font-bold mb-1">الجنس والحالة الاجتماعية:</label>
+          <select id="status" class="w-full border border-stone-300 rounded-lg p-2.5">
+            <option value="رجل أعزب">رجل أعزب</option>
+            <option value="رجل متزوج">رجل متزوج</option>
+            <option value="امرأة عزباء">امرأة عزباء</option>
+            <option value="امرأة متزوجة">امرأة متزوجة</option>
+            <option value="امرأة حامل">امرأة حامل</option>
+            <option value="مطلق / أرمل">مطلق / أرمل</option>
+          </select>
         </div>
-    </header>
+        <div>
+          <label class="block font-bold mb-1">الحال والهمّ الغالب:</label>
+          <select id="context" class="w-full border border-stone-300 rounded-lg p-2.5">
+            <option value="موظف أو صاحب عمل">موظف أو صاحب عمل</option>
+            <option value="طالب علم أو دارس">طالب علم أو دارس</option>
+            <option value="باحث عن عمل أو يمر بضائقة">باحث عن عمل أو يمر بضائقة</option>
+            <option value="مريض أو يمر بوعكة صحية">مريض أو يمر بوعكة صحية</option>
+            <option value="أمر عام">أمر عام</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block font-bold text-sm mb-1">اكتب رؤياك هنا:</label>
+        <textarea id="dreamText" rows="4" class="w-full border border-stone-300 rounded-xl p-3 text-sm" placeholder="اكتب تفاصيل الرؤيا والشعور المصاحب لها..."></textarea>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="startInterpretation('chatgpt')" class="flex-1 bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl">ابدأ التعبير في ChatGPT ↗</button>
+        <button onclick="startInterpretation('claude')" class="flex-1 bg-stone-800 hover:bg-stone-700 text-white font-bold py-3 rounded-xl">ابدأ التعبير في Claude ↗</button>
+      </div>
+    </section>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-4xl mx-auto py-10 px-4 space-y-12">
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 space-y-4">
+      <h2 class="text-xl font-bold text-emerald-950">2. المكتبة المنهجية المعتمدة</h2>
+      <input type="text" id="searchInput" onkeyup="renderBooks()" placeholder="ابحث باسم الكتاب أو المؤلف (مثل: البختان، حلس، الزوبعي، المطيري)..." class="w-full border border-stone-300 rounded-xl p-3 text-sm" />
+      <div id="categoryButtons" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
+    </section>
+  </main>
 
-        <!-- القسم الأول: أداة التعبير -->
-        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200">
-            <h2 class="text-2xl font-bold text-emerald-950 mb-2">1. تحديد القرائن والمنهج</h2>
-            <p class="text-sm text-stone-500 mb-6">قاعدة الشهاب العابر: «المنام الواحد يختلف باختلاف الأحوال والأزمان والصنائع»؛ حدّد قرائنك ليُحسن الذكاء الاصطناعي الاستنباط.</p>
+  <script src="books.js"></script>
+  <script>
+    let selectedCat = 'الكل';
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                    <label class="block text-sm font-bold mb-2">الجنس:</label>
-                    <select id="gender" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
-                        <option value="رجل">رجل</option>
-                        <option value="امرأة">امرأة</option>
-                    </select>
-                </div>
+    function init() {
+      if (typeof LIBRARY_SOURCES === 'undefined' || !Array.isArray(LIBRARY_SOURCES)) return;
+      document.getElementById('totalBooksCount').innerText = LIBRARY_SOURCES.length;
+      const cats = ['الكل', ...new Set(LIBRARY_SOURCES.map(b => b.category))];
+      document.getElementById('totalCatsCount').innerText = cats.length - 1;
 
-                <div>
-                    <label class="block text-sm font-bold mb-2">الحالة الاجتماعية:</label>
-                    <select id="marital" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
-                        <option value="أعزب / عزباء">أعزب / عزباء</option>
-                        <option value="متزوج / متزوجة">متزوج / متزوجة</option>
-                        <option value="حامل">حامل</option>
-                        <option value="مطلق / أرمل">مطلق / أرمل</option>
-                    </select>
-                </div>
+      const btnBox = document.getElementById('categoryButtons');
+      btnBox.innerHTML = cats.map(c => 
+        `<button onclick="setCat('${c}')" class="px-3 py-1.5 rounded-lg border ${selectedCat === c ? 'bg-emerald-900 text-white' : 'bg-stone-100 text-stone-700'}">${c}</button>`
+      ).join('');
+      renderBooks();
+    }
 
-                <div>
-                    <label class="block text-sm font-bold mb-2">الحال العملي (الصناعة والهمّ الغالب):</label>
-                    <select id="work" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
-                        <option value="موظف / صاحب عمل">موظف / صاحب عمل</option>
-                        <option value="طالب علم / دارس">طالب علم / دارس</option>
-                        <option value="باحث عن عمل / يمر بضائقة">باحث عن عمل / يمر بضائقة</option>
-                        <option value="مريض / يمر بوعكة صحية">مريض / يمر بوعكة صحية</option>
-                        <option value="أخرى">أخرى</option>
-                    </select>
-                </div>
+    function setCat(c) {
+      selectedCat = c;
+      init();
+    }
 
-                <div>
-                    <label class="block text-sm font-bold mb-2">الشعور الغالب في الرؤيا:</label>
-                    <select id="feeling" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
-                        <option value="طمأنينة وسكينة">طمأنينة وسكينة</option>
-                        <option value="فرح واستبشار">فرح واستبشار</option>
-                        <option value="خوف أو قلق (دون صراخ)">خوف أو قلق (دون صراخ)</option>
-                        <option value="فزع وكابوس">فزع وكابوس</option>
-                        <option value="حيرة وغموض">حيرة وغموض</option>
-                    </select>
-                </div>
+    function renderBooks() {
+      if (typeof LIBRARY_SOURCES === 'undefined') return;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = LIBRARY_SOURCES.filter(b => {
+        const matchCat = selectedCat === 'الكل' || b.category === selectedCat;
+        const matchQ = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('booksGrid').innerHTML = filtered.map(b => `
+        <div class="p-4 rounded-xl border ${b.isCore ? 'border-emerald-300 bg-emerald-50/40' : 'border-stone-200'}">
+          <span class="text-xs font-bold text-emerald-800">${b.category}</span>
+          <h3 class="font-bold text-base mt-1">${b.title}</h3>
+          <p class="text-xs text-stone-600 mt-0.5">${b.author}</p>
+          <p class="text-xs text-stone-700 mt-2">${b.desc}</p>
+        </div>
+      `).join('');
+    }
 
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-bold mb-2">التركيز المنهجي في الاستنباط (منهج الأربعة المعتمد):</label>
-                    <select id="school" class="w-full p-3 rounded-xl border border-stone-300 bg-emerald-50/50 font-medium text-emerald-950 focus:outline-none focus:border-emerald-700">
-                        <option value="المنهج الجامع للأربعة (الشهاب العابر + بدر البختان + محمد الرومي + أبو البراء حلس)">المنهج الجامع للأربعة (أصول الشهاب العابر وضوابط البختان والرومي وحلس)</option>
-                        <option value="أصول الشهاب العابر وشروحات الشيخ بدر البختان (القياس وقواعد الاختلاف)">أصول الشهاب العابر وشرح بدر البختان (القياس وقواعد الاختلاف)</option>
-                        <option value="منهج الشيخ د. محمد الرومي (الربط بالقرآن والسنة ودلالة الأسماء)">منهج الشيخ د. محمد الرومي (الاستنباط من القرآن والسنة ودلالة الأسماء)</option>
-                        <option value="أسلوب الشيخ أبو البراء حلس (تفكيك الرموز وشرح تركيبها بوضوح)">أسلوب الشيخ أبو البراء حلس (تفكيك الرموز وشرح عللها بوضوح)</option>
-                    </select>
-                </div>
-            </div>
+    function startInterpretation(target) {
+      const status = document.getElementById('status').value;
+      const context = document.getElementById('context').value;
+      const dream = document.getElementById('dreamText').value.trim() || '(سأكتب نص الرؤيا في الرسالة التالية)';
+      const prompt = `عبّر هذه الرؤيا وفق أصول وقواعد أهل العلم المحققين (الإمام الشهاب العابر في البدر المنير، والمرقبة العليا، وقواعد الشيخ بدر البختان، وأبو البراء حلس، وعبد الله الزوبعي، ومشاري المطيري).
+الضوابط الإلزامية:
+1. تجنب التفسيرات الحرفية الجامدة، واعتمد القياس والاشتقاق والقرائن.
+2. نزّل الرموز على واقع العصر الحديث (كالمركبات والتقنية والوظائف) بما يناسب حال الرائي.
+3. اذكر القاعدة أو المرجع الذي استندت إليه في الاستنباط.
+بيانات الرائي: ${status}، والحال الغالب: ${context}.
+نص الرؤيا: ${dream}`;
 
-            <div class="mt-5">
-                <label class="block text-sm font-bold mb-2">نص الرؤيا (اختياري - يمكنك كتابتها هنا أو داخل المحادثة):</label>
-                <textarea id="dreamText" rows="4" placeholder="اكتب رؤياك بوضوح، واذكر الأسماء أو الألوان أو الفصول إن وُجدت..." class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700"></textarea>
-            </div>
+      const url = target === 'claude' 
+        ? `https://claude.ai{encodeURIComponent(prompt)}`
+        : `https://chatgpt.com{encodeURIComponent(prompt)}`;
+      window.open(url, '_blank');
+    }
 
-            <!-- أزرار التشغيل -->
-            <div class="mt-6 pt-6 border-t border-stone-200 flex flex-col sm:flex-row gap-3">
-                <button onclick="openAI('claude')" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-sm cursor-pointer">
-                    ابدأ التعبير في Claude ↗
-                </button>
-                <button onclick="openAI('chatgpt')" class="flex-1 bg-stone-800 hover:bg-stone-900 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-sm cursor-pointer">
-                    ابدأ التعبير في ChatGPT ↗
-                </button>
-            </div>
-        </section>
-
-        <!-- القسم الثاني: مكتبة المصادر الموثوقة -->
-        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200">
-            <div class="mb-6">
-                <h2 class="text-2xl font-bold text-emerald-950">2. المكتبة المنهجية الموثوقة</h2>
-                <p class="text-sm text-stone-500 mt-1">مراجع علم التعبير المنتقاة، مع تقديم أصول الشهاب العابر والمشايخ المعاصرين كمنهج حاكم.</p>
-            </div>
-
-            <!-- شريط البحث والتصفية -->
-            <div class="space-y-4 mb-6">
-                <input type="text" id="searchInput" onkeyup="filterBooks()" placeholder="ابحث باسم الكتاب أو المؤلف (مثل: البدر المنير، البختان، ابن قتيبة...)" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 text-sm focus:outline-none focus:border-emerald-700">
-                
-                <div id="categoryButtons" class="flex flex-wrap gap-2 text-xs font-bold">
-                    <!-- تُولّد أزرار التصنيفات تلقائياً -->
-                </div>
-            </div>
-
-            <!-- شبكة عرض الكتب -->
-            <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- الكتب تُعرض هنا تلقائياً من ملف books.js -->
-            </div>
-        </section>
-
-        <!-- تنبيه شرعي -->
-        <section class="bg-amber-50 border border-amber-200 p-5 rounded-2xl text-sm text-amber-900 space-y-2">
-            <h3 class="font-bold text-base">ضوابط وآداب شرعية:</h3>
-            <ul class="list-disc list-inside space-y-1">
-                <li>تعبير الرؤى ظنٌّ واجتهاد، ولا يُستنبط منه حكم شرعي ولا يُبنى عليه قرار مصيري.</li>
-                <li>إن رأيت ما تحب فاحمد الله وحدّث به من تحب، وإن رأيت ما تكره فاستعذ بالله من شرها ولا تُحدّث بها أحداً.</li>
-                <li>رؤياك لا تُرسل ولا تُحفظ في موقعنا إطلاقاً، بل تُعالج في حسابك الشخصي فقط.</li>
-            </ul>
-        </section>
-
-    </main>
-
-    <footer class="text-center text-stone-500 text-sm py-8 border-t border-stone-200">
-        مبادرة تقنية لتيسير تعبير الرؤى وفق الأصول العلمية • 2026
-    </footer>
-
-    <!-- استدعاء ملف قاعدة بيانات الكتب -->
-    <script src="books.js"></script>
-
-    <script>
-        let currentCategory = 'الكل';
-
-        // تهيئة المكتبة والإحصائيات
-        function initLibrary() {
-            if (typeof LIBRARY_SOURCES === 'undefined') return;
-
-            // تحديث العدادات
-            document.getElementById('totalBooksCount').innerText = LIBRARY_SOURCES.length;
+    window.onload = init;
+  </script>
+</body>
+</html>
