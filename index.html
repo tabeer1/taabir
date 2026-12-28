@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مُعبِّر – تعبير الرؤى وفق أصول الشهاب العابر والمعاصرين</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- الترويسة -->
+    <header class="bg-emerald-950 text-white py-12 px-4 shadow-md border-b-4 border-amber-500">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block bg-emerald-800 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                المنهج الحاكم: الشهاب العابر • بدر البختان • د. محمد الرومي • أبو البراء حِلِّس
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4">مُعبِّر الرؤى الأصولي</h1>
+            <p class="text-emerald-100 text-lg max-w-2xl mx-auto leading-relaxed">
+                أداة تُوجّه الذكاء الاصطناعي لتعبير رؤياك وفق قواعد أهل العلم المحققة، مدعومة بمكتبة تضم عشرات المصادر الموثوقة، وتعمل بخصوصية تامة في حسابك.
+            </p>
+
+            <!-- شريط الإحصائيات (مشابه لموقع سديد) -->
+            <div class="mt-8 grid grid-cols-3 gap-4 max-w-lg mx-auto bg-emerald-900/60 p-4 rounded-2xl border border-emerald-800">
+                <div>
+                    <div class="text-2xl font-extrabold text-amber-400">4</div>
+                    <div class="text-xs text-emerald-200">أعمدة المنهج الحاكم</div>
+                </div>
+                <div>
+                    <div id="totalBooksCount" class="text-2xl font-extrabold text-amber-400">0</div>
+                    <div class="text-xs text-emerald-200">مصدرًا موثوقًا</div>
+                </div>
+                <div>
+                    <div id="totalCategoriesCount" class="text-2xl font-extrabold text-amber-400">0</div>
+                    <div class="text-xs text-emerald-200">تصنيفًا علميًا</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-4xl mx-auto py-10 px-4 space-y-12">
+
+        <!-- القسم الأول: أداة التعبير -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h2 class="text-2xl font-bold text-emerald-950 mb-2">1. تحديد القرائن والمنهج</h2>
+            <p class="text-sm text-stone-500 mb-6">قاعدة الشهاب العابر: «المنام الواحد يختلف باختلاف الأحوال والأزمان والصنائع»؛ حدّد قرائنك ليُحسن الذكاء الاصطناعي الاستنباط.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-sm font-bold mb-2">الجنس:</label>
+                    <select id="gender" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
+                        <option value="رجل">رجل</option>
+                        <option value="امرأة">امرأة</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2">الحالة الاجتماعية:</label>
+                    <select id="marital" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
+                        <option value="أعزب / عزباء">أعزب / عزباء</option>
+                        <option value="متزوج / متزوجة">متزوج / متزوجة</option>
+                        <option value="حامل">حامل</option>
+                        <option value="مطلق / أرمل">مطلق / أرمل</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2">الحال العملي (الصناعة والهمّ الغالب):</label>
+                    <select id="work" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
+                        <option value="موظف / صاحب عمل">موظف / صاحب عمل</option>
+                        <option value="طالب علم / دارس">طالب علم / دارس</option>
+                        <option value="باحث عن عمل / يمر بضائقة">باحث عن عمل / يمر بضائقة</option>
+                        <option value="مريض / يمر بوعكة صحية">مريض / يمر بوعكة صحية</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2">الشعور الغالب في الرؤيا:</label>
+                    <select id="feeling" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700">
+                        <option value="طمأنينة وسكينة">طمأنينة وسكينة</option>
+                        <option value="فرح واستبشار">فرح واستبشار</option>
+                        <option value="خوف أو قلق (دون صراخ)">خوف أو قلق (دون صراخ)</option>
+                        <option value="فزع وكابوس">فزع وكابوس</option>
+                        <option value="حيرة وغموض">حيرة وغموض</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold mb-2">التركيز المنهجي في الاستنباط (منهج الأربعة المعتمد):</label>
+                    <select id="school" class="w-full p-3 rounded-xl border border-stone-300 bg-emerald-50/50 font-medium text-emerald-950 focus:outline-none focus:border-emerald-700">
+                        <option value="المنهج الجامع للأربعة (الشهاب العابر + بدر البختان + محمد الرومي + أبو البراء حلس)">المنهج الجامع للأربعة (أصول الشهاب العابر وضوابط البختان والرومي وحلس)</option>
+                        <option value="أصول الشهاب العابر وشروحات الشيخ بدر البختان (القياس وقواعد الاختلاف)">أصول الشهاب العابر وشرح بدر البختان (القياس وقواعد الاختلاف)</option>
+                        <option value="منهج الشيخ د. محمد الرومي (الربط بالقرآن والسنة ودلالة الأسماء)">منهج الشيخ د. محمد الرومي (الاستنباط من القرآن والسنة ودلالة الأسماء)</option>
+                        <option value="أسلوب الشيخ أبو البراء حلس (تفكيك الرموز وشرح تركيبها بوضوح)">أسلوب الشيخ أبو البراء حلس (تفكيك الرموز وشرح عللها بوضوح)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <label class="block text-sm font-bold mb-2">نص الرؤيا (اختياري - يمكنك كتابتها هنا أو داخل المحادثة):</label>
+                <textarea id="dreamText" rows="4" placeholder="اكتب رؤياك بوضوح، واذكر الأسماء أو الألوان أو الفصول إن وُجدت..." class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 focus:outline-none focus:border-emerald-700"></textarea>
+            </div>
+
+            <!-- أزرار التشغيل -->
+            <div class="mt-6 pt-6 border-t border-stone-200 flex flex-col sm:flex-row gap-3">
+                <button onclick="openAI('claude')" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-sm cursor-pointer">
+                    ابدأ التعبير في Claude ↗
+                </button>
+                <button onclick="openAI('chatgpt')" class="flex-1 bg-stone-800 hover:bg-stone-900 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-sm cursor-pointer">
+                    ابدأ التعبير في ChatGPT ↗
+                </button>
+            </div>
+        </section>
+
+        <!-- القسم الثاني: مكتبة المصادر الموثوقة -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-emerald-950">2. المكتبة المنهجية الموثوقة</h2>
+                <p class="text-sm text-stone-500 mt-1">مراجع علم التعبير المنتقاة، مع تقديم أصول الشهاب العابر والمشايخ المعاصرين كمنهج حاكم.</p>
+            </div>
+
+            <!-- شريط البحث والتصفية -->
+            <div class="space-y-4 mb-6">
+                <input type="text" id="searchInput" onkeyup="filterBooks()" placeholder="ابحث باسم الكتاب أو المؤلف (مثل: البدر المنير، البختان، ابن قتيبة...)" class="w-full p-3 rounded-xl border border-stone-300 bg-stone-50 text-sm focus:outline-none focus:border-emerald-700">
+                
+                <div id="categoryButtons" class="flex flex-wrap gap-2 text-xs font-bold">
+                    <!-- تُولّد أزرار التصنيفات تلقائياً -->
+                </div>
+            </div>
+
+            <!-- شبكة عرض الكتب -->
+            <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- الكتب تُعرض هنا تلقائياً من ملف books.js -->
+            </div>
+        </section>
+
+        <!-- تنبيه شرعي -->
+        <section class="bg-amber-50 border border-amber-200 p-5 rounded-2xl text-sm text-amber-900 space-y-2">
+            <h3 class="font-bold text-base">ضوابط وآداب شرعية:</h3>
+            <ul class="list-disc list-inside space-y-1">
+                <li>تعبير الرؤى ظنٌّ واجتهاد، ولا يُستنبط منه حكم شرعي ولا يُبنى عليه قرار مصيري.</li>
+                <li>إن رأيت ما تحب فاحمد الله وحدّث به من تحب، وإن رأيت ما تكره فاستعذ بالله من شرها ولا تُحدّث بها أحداً.</li>
+                <li>رؤياك لا تُرسل ولا تُحفظ في موقعنا إطلاقاً، بل تُعالج في حسابك الشخصي فقط.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-stone-500 text-sm py-8 border-t border-stone-200">
+        مبادرة تقنية لتيسير تعبير الرؤى وفق الأصول العلمية • 2026
+    </footer>
+
+    <!-- استدعاء ملف قاعدة بيانات الكتب -->
+    <script src="books.js"></script>
+
+    <script>
+        let currentCategory = 'الكل';
+
+        // تهيئة المكتبة والإحصائيات
+        function initLibrary() {
+            if (typeof LIBRARY_SOURCES === 'undefined') return;
+
+            // تحديث العدادات
+            document.getElementById('totalBooksCount').innerText = LIBRARY_SOURCES.length;
