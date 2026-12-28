@@ -167,38 +167,35 @@
       `).join('');
     }
 
-    function startInterpretation(target) {
+        function startInterpretation(target) {
       const gender = document.getElementById('gender').value;
       const age = document.getElementById('age').value;
       const marital = document.getElementById('marital').value;
       const job = document.getElementById('job').value;
       const feeling = document.getElementById('feeling').value;
-      const healthChecks = Array.from(document.querySelectorAll('input[name="health"]:checked')).map(el => el.value);
-      const health = healthChecks.length > 0 ? healthChecks.join('، ') : 'لم يُحدد';
+      const hList = Array.from(document.querySelectorAll('input[name="health"]:checked')).map(e => e.value);
+      const health = hList.length ? hList.join('، ') : 'لم يُحدد';
       const dream = document.getElementById('dreamText').value.trim() || '(سأكتب نص الرؤيا في الرسالة التالية)';
 
-      const prompt = `عبّر هذه الرؤيا وفق أصول وقواعد علم التعبير المعتمدة عند أهل العلم (الشهاب العابر، ابن قتيبة، ابن راشد، وبدر البختان، وأبو البراء حلس، وعبد الله الزوبعي، ومشاري المطيري).
-الضوابط الإلزامية للتعبير:
-1. التفاؤل والبشرى: إذا احتمل الرمز وجهين (خير وشر)، فقدّم وجه الخير والبشرى عملاً بهدي النبي ﷺ في حب الفأل الحسن.
-2. القواعد والأصول: اعتمد القياس والاشتقاق اللغوي ودلالة القرآن والسنة، وتجنب التفسيرات الحرفية الجامدة.
-3. الواقع المعاصر: نزّل الرموز على واقع العصر الحديث (كالسيارات والجوالات والوظائف) بما يوافق حال الرائي.
-4. بيان التأصيل: اذكر القاعدة أو الوجه الذي استندت إليه في استنباط الرمز باختصار ووضوح.
+      const lines = [
+        "عبّر هذه الرؤيا وفق أصول وقواعد علم التعبير عند أهل السنة (الشهاب العابر، ابن قتيبة، ابن راشد، د. محمد الرومي، بدر البختان، أبو البراء حلس، عبد الله الزوبعي، مشاري المطيري).",
+        "الضوابط الإلزامية:",
+        "1. التفاؤل والبشرى: إذا احتمل الرمز وجهين فقدّم وجه الخير والبشرى عملاً بهدي النبي ﷺ.",
+        "2. القواعد والأصول: اعتمد الكتاب والسنة والقياس والاشتقاق اللغوي، وتجنب التفسيرات الحرفية أو النفسية الغربية.",
+        "3. الواقع المعاصر: نزّل الرموز على واقع العصر الحديث بما يناسب حال الرائي.",
+        "4. بيان التأصيل: اذكر القاعدة أو الوجه الذي استندت إليه باختصار ووضوح.",
+        "قرائن وأحوال الرائي:",
+        "- الجنس: " + gender + " | العمر: " + age,
+        "- الحالة الاجتماعية: " + marital + " | الوظيفة: " + job,
+        "- الحالة الصحية: " + health + " | الشعور الغالب: " + feeling,
+        "نص الرؤيا:",
+        dream
+      ];
 
-قرائن وأحوال الرائي:
-- الجنس: ${gender}
-- العمر: ${age}
-- الحالة الاجتماعية: ${marital}
-- الوظيفة والعمل: ${job}
-- الحالة الصحية: ${health}
-- الشعور الغالب في الرؤيا: ${feeling}
-
-نص الرؤيا:
-${dream}`;
-
-      const url = target === 'claude' 
-        ? `https://claude.ai{encodeURIComponent(prompt)}`
-        : `https://chatgpt.com{encodeURIComponent(prompt)}`;
-      window.open(url, '_blank');
+      const fullText = encodeURIComponent(lines.join("\n"));
+            const domain = target === 'claude' ? 'claude.ai' : 'chatgpt.com';
+      const path = target === 'claude' ? '/new?q=' : '/?q=';
+      window.location.href = 'https://' + domain + path + fullText;
     }
 
     window.onload = init;
